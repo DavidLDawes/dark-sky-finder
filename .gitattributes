@@ -1,0 +1,2 @@
+# Keep LF everywhere: CRLF breaks pipeline/fetch.sh on Linux and the Prettier check on Windows.
+* text=auto eol=lf

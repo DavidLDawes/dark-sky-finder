@@ -1,0 +1,11 @@
+node_modules/
+.venv/
+.cache/
+.wrangler/
+__pycache__/
+.pytest_cache/
+.dev.vars*
+.env*
+.DS_Store
+# Derived from the atlas, which has no stated licence. See DATA.md.
+public/data/

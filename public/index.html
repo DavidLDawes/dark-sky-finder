@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Dark sky finder</title>
+    <meta
+      name="claude:search"
+      content="Interactive world map that finds the nearest dark sky for stargazing. Pick a town or tap the map, set tonight's visibility, and it lists the closest places dark enough to see the Milky Way. Light pollution map in plum, rose and cream with dark areas in teal. Also: stargazing map, light pollution finder, skyglow map."
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <aside>
+      <h1>Dark sky finder</h1>
+      <div class="find">
+        <label for="q">Start from</label
+        ><input id="q" type="search" autocomplete="off" placeholder="Town, or latitude, longitude" />
+        <ul id="sug"></ul>
+        <button id="gps" hidden>Use my location</button>
+      </div>
+      <section id="ans" aria-live="polite">
+        <p id="lead">Loading the light map…</p>
+        <p class="big" id="dist"></p>
+        <p id="say"></p>
+      </section>
+      <ol id="spots"></ol>
+      <div class="two">
+        <div>
+          <label for="goal">How dark?</label
+          ><select id="goal">
+            <option value="21.3">Milky Way visible</option>
+            <option value="21.6">Dark sky</option>
+            <option value="21.85">Very dark sky</option>
+          </select>
+        </div>
+        <div>
+          <label for="u">Units</label
+          ><select id="u">
+            <option value="mi">Miles</option>
+            <option value="km">Kilometres</option>
+          </select>
+        </div>
+      </div>
+      <label class="chk"><input id="road" type="checkbox" /> <span id="rt"></span></label>
+      <div>
+        <div class="row"><label for="haze">Visibility tonight</label><span id="hz"></span></div>
+        <input id="haze" type="range" min="0" max="100" step="1" />
+        <div class="row"><small>Thick mist</small><small>Very clear</small></div>
+        <p class="dim" id="hsay"></p>
+      </div>
+      <div class="key">
+        <i></i>
+        <div class="row"><small>City glow</small><small>Nearly dark</small></div>
+        <small><i class="q"></i>Meets your choice</small>
+      </div>
+      <p class="dim" id="moon"></p>
+      <details>
+        <summary>How this is worked out</summary>
+        <p>
+          <b>Light.</b> The base is a 2025 atlas of artificial glow overhead, itself modelled from VIIRS night
+          satellite images. No guess from housing density is needed: the satellite sees the lamps. Cells here
+          are 1/40°, about 2 km.
+        </p>
+        <p>
+          <b>Haze.</b> The atlas assumes one clear-air condition. This page estimates the light sources that
+          would produce it, then spreads their light again through air of a different clarity, using molecular
+          and aerosol scattering. In haze, glow is stronger close to a city, weaker far from it, and every
+          star is dimmer.
+        </p>
+        <p>
+          <b>Score.</b> Glow becomes sky brightness (22.0 is a natural sky), then the faintest star you could
+          see overhead, less what the haze absorbs. The score is the clear-air sky that would show the same
+          stars. The cut-offs 21.3, 21.6 and 21.85 are my choices, not an official scale.
+        </p>
+        <p>
+          <b>Search.</b> It checks every land cell outward from your start and lists the closest that pass,
+          spaced apart. The road filter drops islands and deep backcountry. It knows only larger roads, so
+          small islands and remote regions may need it off.
+        </p>
+        <p>
+          <b>Limits.</b> Distances are straight lines. It does not know about clouds, hills, local lamps, or
+          whether you may go there. Below about 10 km visibility, light bounces many times and the figures are
+          rough. High ground above a haze layer can be much better than shown.
+        </p>
+      </details>
+    </aside>
+    <main id="map" aria-label="Light pollution map"></main>
+    <script src="vendor/leaflet/leaflet.js"></script>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

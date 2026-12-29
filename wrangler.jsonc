@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "dark-sky-finder",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public" },
+  // Off until the atlas author agrees: a deploy with these off has no public address.
+  // Turn on workers_dev, or add a custom domain, when PLAN.md phase 2 is cleared.
+  "workers_dev": false,
+  "preview_urls": false
+}
