@@ -14,7 +14,7 @@ Static website that finds the nearest dark sky, adjusted for haze. Python builds
 
 | Tool | Version | Notes |
 | --- | --- | --- |
-| Node and npm | 22+ | Wrangler and Prettier come from `npm ci`; no global install |
+| Node and npm | 24+ | CI uses 26 (LTS). Wrangler and Prettier come from `npm ci`; no global install |
 | Python | 3.10+ | Packages go in `.venv`, made by `make setup` |
 | git | 2.25+ | `fetch.sh` uses sparse checkout and partial clone |
 | GNU Make | 4+ | Windows: see below |

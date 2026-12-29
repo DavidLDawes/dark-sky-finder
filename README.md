@@ -4,7 +4,7 @@ A map that finds the nearest dark sky for stargazing. Pick a start, set tonight'
 
 ## Run it locally
 
-You need Node 22+, Python 3.10+, git and GNU Make. Native Windows works: see "Required tools" in [CLAUDE.md](CLAUDE.md).
+You need Node 24+, Python 3.10+, git and GNU Make. Native Windows works: see "Required tools" in [CLAUDE.md](CLAUDE.md).
 
 ```sh
 make setup   # Python environment, npm packages, test browser
