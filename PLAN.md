@@ -17,8 +17,8 @@
 - [x] Split the prototype into source, pipeline and tests
 - [x] Pin source data to exact commits
 - [x] CI for formatting and unit tests
-- [ ] Create the public GitHub repo and push
-- [ ] `make setup && make data && make smoke` on your machine
+- [x] Create the public GitHub repo and push
+- [x] `make setup && make data && make smoke` on your machine
 
 ## Phase 1: make it trustworthy
 
